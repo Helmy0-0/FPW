@@ -68,7 +68,11 @@ Route::prefix('uts')->group(function(){
 
 Route::get('/route_cont/{id}', [ProductController::class, 'show']); 
 Route::prefix('product')->group(function () {
+    Route::get('/', [ProductController::class, 'indexx'])->name('product-index');
     Route::post('/', [ProductController::class, 'store'])->name('product-store');
+    Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-destroy');
+    Route::put('/{id}', [ProductController::class, 'update'])->name('product-update');
+    Route::get('/{id}/edit', [ProductController::class, 'edit'])->name('product-edit');
     Route::get('/create', [ProductController::class, 'create'])->name('product-create');
     Route::get('/check/{id}', [ProductController::class, 'ganjilgenap'])->name('product.ganjilgenap');
     Route::get('/{index}', [ProductController::class, 'index'])->name('product.index');
